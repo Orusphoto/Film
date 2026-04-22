@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestionnaire de DVD - Vote</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ma Collection de DVD</h1>
+
+        <div class="add-dvd">
+            <input type="text" id="dvdInput" placeholder="Nom du film...">
+            <button class="add-btn" onclick="ajouterDVD()">Ajouter</button>
+        </div>
+
+        <ul id="listeDVD">
+            </ul>
+    </div>
+</body>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

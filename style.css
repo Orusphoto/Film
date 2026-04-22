@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --bg-color: #0a0a0c;
+    --card-bg: #1c1c1e;
+    --accent-blue: #0a84ff;
+    --accent-green: #30d158;
+    --accent-red: #ff453a;
+    --text-main: #ffffff;
+    --text-secondary: #8e8e93;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 60px 20px;
+    /* On centre tout verticalement et horizontalement */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px; /* Un peu plus large pour l'élégance */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centre le contenu à l'intérieur du container */
+    animation: fadeIn 0.8s ease-out;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: clamp(24px, 5vw, 36px); /* Taille adaptative */
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* On enlève les points de la liste et on la centre */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* La liste prend toute la largeur du container */
+}
+
+/* Zone d'ajout bien centrée */
+.add-dvd {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 8px 16px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    width: 100%;
+    box-sizing: border-box; /* Évite que ça dépasse */
+}
+
+input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.add-btn {
+    background: var(--text-main);
+    color: black;
+    border: none;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background: var(--accent-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(10, 132, 255, 0.4);
+}
+
+/* Liste et Animations */
+.dvd-item {
+    background: var(--card-bg);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.dvd-item:hover {
+    transform: scale(1.02);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dvd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.dvd-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.winner-tag {
+    font-size: 12px;
+    color: var(--accent-green);
+    background: rgba(48, 209, 88, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(48, 209, 88, 0.3);
+    animation: glow 2s infinite alternate;
+}
+
+/* Boutons de vote */
+.vote-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.voter-name {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-group button {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.vote-oui { background: #2c2c2e; color: var(--accent-green); border: 1px solid rgba(48, 209, 88, 0.2) !important; }
+.vote-non { background: #2c2c2e; color: var(--accent-red); border: 1px solid rgba(255, 69, 58, 0.2) !important; }
+
+.vote-oui:hover:not(:disabled) { background: var(--accent-green); color: white; }
+.vote-non:hover { background: var(--accent-red); color: white; }
+
+button:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+/* Animations Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px rgba(48, 209, 88, 0.2); }
+    to { box-shadow: 0 0 15px rgba(48, 209, 88, 0.5); }
+}
